@@ -1,22 +1,25 @@
 <!DOCTYPE html>
-<html lang="et">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://vasylian.com/leht/melcar/">
-<title>Melcar OÜ · sõiduautode müük ja vahendus Saaremaal</title>
-<meta name="description" content="Melcar OÜ: sõiduautode müük ja vahendus. Kuressaare, Saaremaa. Kirjutage, millist autot otsite või mida soovite müüa.">
-<meta property="og:title" content="Melcar OÜ · sõiduautode müük ja vahendus">
-<meta property="og:description" content="Sõiduautode müük ja vahendus Saaremaal, Kuressaares.">
+<link rel="alternate" hreflang="en" href="https://vasylian.com/leht/melcar/">
+<link rel="alternate" hreflang="et" href="https://vasylian.com/leht/melcar/et/">
+<link rel="alternate" hreflang="x-default" href="https://vasylian.com/leht/melcar/">
+<title>Melcar OÜ · car sales and brokerage for buyers across the EU</title>
+<meta name="description" content="Melcar OÜ, Kuressaare, Estonia: car sales and brokerage for buyers across the European Union. Write to us about the car you are looking for or want to sell.">
+<meta property="og:title" content="Melcar OÜ · car sales and brokerage for buyers across the EU">
+<meta property="og:description" content="Car sales and brokerage for buyers across the EU, from Kuressaare, Estonia.">
 <meta property="og:image" content="https://vasylian.com/leht/melcar/og.jpg">
-<meta property="og:locale" content="et_EE">
+<meta property="og:locale" content="en_GB">
+<meta property="og:locale:alternate" content="et_EE">
 <meta name="theme-color" content="#0E151B">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="f/saira-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="img/tee-m-870.webp" media="(max-width: 374px)">
-<link rel="preload" as="image" href="img/tee-t-546.webp" imagesrcset="img/tee-t-480.webp 480w, img/tee-t-546.webp 546w" imagesizes="100vw" media="(min-width: 375px) and (max-width: 759px) and (max-aspect-ratio: 1/2)">
-<link rel="preload" as="image" href="img/tee-p-650.webp" imagesrcset="img/tee-p-480.webp 480w, img/tee-p-650.webp 650w" imagesizes="100vw" media="(min-width: 375px) and (max-width: 759px) and (min-aspect-ratio: 1001/2000)">
+<link rel="preload" as="image" href="img/tee-t-546.webp" imagesrcset="img/tee-t-480.webp 480w, img/tee-t-546.webp 546w" imagesizes="100vw" media="(max-width: 759px) and (max-aspect-ratio: 1/2)">
+<link rel="preload" as="image" href="img/tee-p-650.webp" imagesrcset="img/tee-p-480.webp 480w, img/tee-p-650.webp 650w" imagesizes="100vw" media="(max-width: 759px) and (min-aspect-ratio: 1001/2000)">
 <link rel="preload" as="image" href="img/tee-w-1600.webp" media="(min-width: 760px)">
 <style>
 @font-face{font-family:'Saira';font-style:normal;font-weight:300 900;font-stretch:50% 125%;font-display:swap;src:url(f/saira-normal-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
@@ -36,25 +39,33 @@ a{color:inherit}
 .wrap{width:100%;max-width:calc(var(--max) + 2*var(--pad));margin:0 auto;padding:0 var(--pad)}
 .wide{font-stretch:125%}
 
-/* header over photo */
+/* header over photo: language switch + contact sit on a dark pill so the white text keeps AA contrast on the bright sky */
 .top{position:absolute;z-index:3;left:0;right:0;top:0}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:68px}
 .logo{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:#fff}
 .logo b{font-weight:700;font-stretch:125%;font-size:21px;letter-spacing:.12em}
 .logo i{display:block;width:18px;height:3px;background:var(--dawn);border-radius:2px}
-.top .tl{color:#fff;font-weight:600;font-size:15px;text-decoration:none;padding:10px 16px;border:1px solid rgba(255,255,255,.55);border-radius:999px;transition:background .25s,color .25s}
-.top .tl:hover{background:#fff;color:var(--night)}
+.hr{display:flex;align-items:center;gap:8px}
+.lang,.top .tl{border:1px solid rgba(255,255,255,.3);background:rgba(14,21,27,.68);border-radius:999px}
+.lang{display:flex;padding:3px}
+.lang a{display:inline-flex;align-items:center;justify-content:center;min-width:38px;height:36px;padding:0 9px;border-radius:999px;color:#fff;font-weight:650;font-size:14px;letter-spacing:.06em;text-decoration:none;transition:background .25s,color .25s}
+.lang a[aria-current]{background:var(--sand);color:var(--night)}
+.lang a:not([aria-current]):hover{background:rgba(255,255,255,.16)}
+.top .tl{display:inline-flex;align-items:center;height:44px;color:#fff;font-weight:600;font-size:15px;text-decoration:none;padding:0 17px;transition:background .25s,color .25s,border-color .25s}
+.top .tl:hover{background:#fff;color:var(--night);border-color:#fff}
+@media (max-width:374px){.logo i{display:none}.logo b{font-size:19px;letter-spacing:.1em}.top .tl{padding:0 13px}.lang a{min-width:34px;padding:0 7px}}
 
 /* hero */
 .hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;color:#fff;background:#2a2622;overflow:hidden}
 .hero picture,.hero img{position:absolute;inset:0;width:100%;height:100%}
-.hero img{object-fit:cover;object-position:58% 50%}
-@media (min-width:375px) and (max-width:759px){.hero img{object-position:50% 55%}}
-@media (min-width:375px) and (max-width:759px) and (max-aspect-ratio:1/2){.hero img{object-position:50% 100%}}
+.hero img{object-fit:cover;object-position:50% 55%}
+@media (max-width:759px) and (max-aspect-ratio:1/2){.hero img{object-position:50% 100%}}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,21,27,.38) 0%,rgba(14,21,27,0) 22%,rgba(14,21,27,0) 38%,rgba(14,21,27,.62) 66%,rgba(14,21,27,.92) 100%)}
 .hero .wrap{position:relative;z-index:2;padding-bottom:max(30px,env(safe-area-inset-bottom))}
-h1{margin:0;font-weight:640;font-stretch:112%;font-size:clamp(36px,10.2vw,108px);line-height:.98;letter-spacing:-.02em;max-width:13ch;text-wrap:balance}
-.sub{margin:18px 0 0;max-width:34ch;font-size:17px;line-height:1.5;color:rgba(255,255,255,.86)}
+/* narrow phones (320-374 px): the headline sits high, over the bright sky; a soft shade starting above it keeps the white text readable */
+@media (max-width:374px){.hero .wrap::before{content:"";position:absolute;z-index:-1;left:0;right:0;top:-170px;bottom:0;pointer-events:none;background:linear-gradient(180deg,rgba(14,21,27,0) 0,rgba(14,21,27,.5) 170px,rgba(14,21,27,.3) 70%,rgba(14,21,27,0) 100%)}.hero::after{background:linear-gradient(180deg,rgba(14,21,27,.5) 0%,rgba(14,21,27,0) 22%,rgba(14,21,27,0) 38%,rgba(14,21,27,.62) 66%,rgba(14,21,27,.92) 100%)}}
+h1{margin:0;font-weight:640;font-stretch:112%;font-size:clamp(34px,10.2vw,108px);line-height:.98;letter-spacing:-.02em;max-width:13ch;text-wrap:balance}
+.sub{margin:18px 0 0;max-width:34ch;font-size:17px;line-height:1.5;color:rgba(255,255,255,.86);text-wrap:pretty}
 .cta{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;margin-top:26px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 26px;border-radius:999px;background:var(--sand);color:var(--night);font-weight:650;font-size:16px;text-decoration:none;transition:transform .2s,background .2s}
 .btn:hover{background:#fff;transform:translateY(-1px)}
@@ -118,10 +129,11 @@ footer p{margin:0}
   :root{--pad:40px}
   .top .wrap{height:88px}
   .logo b{font-size:24px}
+  .hr{gap:10px}
   .hero .wrap{padding-bottom:64px}
-  .hero::after{background:linear-gradient(90deg,rgba(14,21,27,.7) 0%,rgba(14,21,27,.25) 48%,rgba(14,21,27,0) 70%),linear-gradient(180deg,rgba(14,21,27,.35) 0%,rgba(14,21,27,0) 20%,rgba(14,21,27,0) 60%,rgba(14,21,27,.55) 100%)}
-  .hero img{object-position:50% 55%}
-  .sub{font-size:19px}
+  .hero::after{background:linear-gradient(90deg,rgba(14,21,27,.72) 0%,rgba(14,21,27,.53) 36%,rgba(14,21,27,.27) 58%,rgba(14,21,27,0) 76%),linear-gradient(180deg,rgba(14,21,27,.35) 0%,rgba(14,21,27,0) 20%,rgba(14,21,27,0) 60%,rgba(14,21,27,.55) 100%)}
+  h1{font-size:clamp(34px,7.2vw,104px);max-width:12.5ch}
+  .sub{font-size:19px;max-width:38ch}
   .sec{padding:120px 0}
   .head{display:grid;grid-template-columns:1.2fr 1fr;gap:60px;align-items:end}
   .two{grid-template-columns:1fr 1fr;margin-top:64px}
@@ -138,8 +150,11 @@ footer p{margin:0}
 <body>
 <header class="top">
   <div class="wrap">
-    <a class="logo" href="#" aria-label="Melcar OÜ, avaleht"><b>MELCAR</b><i></i></a>
-    <a class="tl" href="#kontakt">Kontakt</a>
+    <a class="logo" href="#" aria-label="Melcar OÜ, home"><b>MELCAR</b><i></i></a>
+    <div class="hr">
+      <nav class="lang" aria-label="Language"><a href="./" aria-current="page" lang="en">EN</a><a href="et/" lang="et" hreflang="et" title="Eesti keeles">ET</a></nav>
+      <a class="tl" href="#contact">Contact</a>
+    </div>
   </div>
 </header>
 
@@ -147,69 +162,68 @@ footer p{margin:0}
 <section class="hero">
   <picture>
     <source media="(min-width: 760px)" srcset="img/tee-w-1100.webp 1100w, img/tee-w-1600.webp 1600w, img/tee-w-2400.webp 2400w" sizes="100vw">
-    <source media="(max-width: 374px)" srcset="img/tee-m-600.webp 600w, img/tee-m-870.webp 870w" sizes="100vw">
     <source media="(max-aspect-ratio: 1/2)" srcset="img/tee-t-480.webp 480w, img/tee-t-546.webp 546w" sizes="100vw">
-    <img src="img/tee-p-650.webp" srcset="img/tee-p-480.webp 480w, img/tee-p-650.webp 650w" sizes="100vw" alt="Maantee varahommikul, päike tõuseb udu tagant" width="650" height="1123" fetchpriority="high">
+    <img src="img/tee-p-650.webp" srcset="img/tee-p-480.webp 480w, img/tee-p-650.webp 650w" sizes="100vw" alt="Country road at dawn, the sun rising through the mist" width="650" height="1123" fetchpriority="high">
   </picture>
   <div class="wrap">
-    <h1>Sõiduautode müük ja vahendus Saaremaal</h1>
-    <p class="sub">Melcar OÜ, Kuressaare. Otsite autot või soovite oma autot müüa? Kirjutage, vastame e-kirjaga.</p>
+    <h1>Car sales and brokerage for buyers across the EU</h1>
+    <p class="sub">Melcar OÜ, Kuressaare, Estonia. Looking for a car, or want to sell yours? Write to us and we’ll reply by email.</p>
     <div class="cta">
-      <a class="btn" href="mailto:meelis@melcar.ee?subject=P%C3%A4ring%20kodulehelt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>Kirjutage meile</a>
-      <a class="ghost" href="#ost-muuk">Ostan või müün</a>
+      <a class="btn" href="mailto:meelis@melcar.ee?subject=Enquiry%20from%20the%20website"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>Write to us</a>
+      <a class="ghost" href="#buy-sell">Buying or selling</a>
     </div>
   </div>
 </section>
 <hr class="road" aria-hidden="true">
 
-<section class="sec" id="ost-muuk">
+<section class="sec" id="buy-sell">
   <div class="wrap">
     <div class="head rv">
-      <h2>Ostate või müüte?</h2>
-      <p class="lede">Melcar OÜ põhitegevus on sõiduautode müük ja vahendus. Mida täpsemalt kirjutate, seda kiiremini saame vastata.</p>
+      <h2>Buying or selling?</h2>
+      <p class="lede">The main business of Melcar OÜ is the sale and brokerage of passenger cars. The more detail you send, the faster we can reply.</p>
     </div>
     <div class="two">
       <article class="rv">
-        <h3>Otsin autot</h3>
-        <p>Kirjutage, millist sõiduautot otsite. Kui teate, lisage need andmed:</p>
-        <ul><li>mark ja mudel</li><li>aastad</li><li>kütus ja käigukast</li><li>eelarve</li></ul>
-        <a class="more" href="mailto:meelis@melcar.ee?subject=Otsin%20autot">Kirjuta, mida otsid <span aria-hidden="true">→</span></a>
+        <h3>Looking for a car</h3>
+        <p>Tell us which car you are looking for. If you know them, add these details:</p>
+        <ul><li>make and model</li><li>years</li><li>fuel and gearbox</li><li>budget</li></ul>
+        <a class="more" href="mailto:meelis@melcar.ee?subject=Looking%20for%20a%20car">Tell us what you need <span aria-hidden="true">→</span></a>
       </article>
       <article class="rv">
-        <h3>Müün autot</h3>
-        <p>Soovite oma sõiduautot müüa? Saatke auto andmed ja paar pilti:</p>
-        <ul><li>mark ja mudel</li><li>aasta</li><li>läbisõit</li><li>hinnasoov</li></ul>
-        <a class="more" href="mailto:meelis@melcar.ee?subject=M%C3%BC%C3%BCn%20autot">Saada auto andmed <span aria-hidden="true">→</span></a>
+        <h3>Selling a car</h3>
+        <p>Want to sell your car? Send its details and a few photos:</p>
+        <ul><li>make and model</li><li>year</li><li>mileage</li><li>asking price</li></ul>
+        <a class="more" href="mailto:meelis@melcar.ee?subject=Selling%20a%20car">Send the car details <span aria-hidden="true">→</span></a>
       </article>
     </div>
   </div>
 </section>
 
-<section class="band" aria-labelledby="saar">
+<section class="band" aria-labelledby="island">
   <picture>
     <source media="(min-width: 760px)" srcset="img/sorve-w-1100.webp 1100w, img/sorve-w-1600.webp 1600w, img/sorve-w-2400.webp 2400w" sizes="100vw">
-    <img src="img/sorve-m-700.webp" srcset="img/sorve-m-700.webp 700w, img/sorve-m-1100.webp 1100w" sizes="100vw" alt="Sõrve säär ülevalt, meri mõlemal pool" width="700" height="566" loading="lazy">
+    <img src="img/sorve-m-700.webp" srcset="img/sorve-m-700.webp 700w, img/sorve-m-1100.webp 1100w" sizes="100vw" alt="Sõrve peninsula from above, sea on both sides" width="700" height="566" loading="lazy">
   </picture>
   <small>Sõrve säär</small>
   <div class="wrap rv">
-    <h2 id="saar">Saaremaa firma, Kuressaarest.</h2>
-    <p>Melcar OÜ on registreeritud 2021. aastal ja asub Kuressaares.</p>
+    <h2 id="island">From Kuressaare, on Saaremaa island.</h2>
+    <p>Melcar OÜ was registered in 2021 and is based in Kuressaare, Estonia.</p>
   </div>
 </section>
 
-<section class="sec contact" id="kontakt">
+<section class="sec contact" id="contact">
   <div class="wrap">
-    <h2 class="rv">Kirjutage Meelisele.</h2>
-    <p class="lede rv">Mis autot otsite või müüte, ja kuidas teiega ühendust võtta. Vastame e-kirjaga.</p>
-    <a class="mail rv" href="mailto:meelis@melcar.ee?subject=P%C3%A4ring%20kodulehelt">meelis@melcar.ee</a>
-    <p class="who rv">Meelis Lepp, juhatuse liige · Kuressaare</p>
+    <h2 class="rv">Write to Meelis.</h2>
+    <p class="lede rv">Which car you are looking for or selling, and how to reach you. We reply by email.</p>
+    <a class="mail rv" href="mailto:meelis@melcar.ee?subject=Enquiry%20from%20the%20website">meelis@melcar.ee</a>
+    <p class="who rv">Meelis Lepp, management board member · Kuressaare</p>
   </div>
 </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <p>Melcar OÜ · registrikood 16310731 · KMKR EE102420135 · Tehnika tn 20, 93815 Kuressaare</p>
+    <p>Melcar OÜ · registry code 16310731 · VAT EE102420135 · Tehnika tn 20, 93815 Kuressaare, Estonia</p>
     <p>© 2026 Melcar OÜ</p>
   </div>
 </footer>
