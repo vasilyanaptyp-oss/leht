@@ -24,7 +24,7 @@
 <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="img/maja-m-828.webp" imagesrcset="img/maja-m-828.webp 828w, img/maja-m-1240.webp 1240w" imagesizes="100vw" media="(max-width: 860px)">
 <link rel="preload" as="image" href="img/maja-1920.webp" imagesrcset="img/maja-1280.webp 1280w, img/maja-1920.webp 1920w" imagesizes="100vw" media="(min-width: 861px)">
-<link rel="stylesheet" href="styles.css?v=2812">
+<link rel="stylesheet" href="styles.css?v=2812b">
 <script>document.documentElement.classList.add('js');setTimeout(function(){document.documentElement.classList.add('ready')},2500);</script>
 <script type="application/ld+json">
 {
@@ -95,6 +95,8 @@
         <source media="(max-width: 860px)" srcset="img/maja-m-828.webp 828w, img/maja-m-1240.webp 1240w" sizes="100vw" width="1240" height="940">
         <img src="img/maja-1920.webp" srcset="img/maja-1280.webp 1280w, img/maja-1920.webp 1920w" sizes="100vw" width="1920" height="1080" alt="Kahekorruseline lamekatusega eramu puitdetailidega, Finpartnersi praegune projekt" fetchpriority="high">
       </picture>
+      <picture class="ev ev0" data-src="img/hamar-1280.webp" data-m="img/hamar-m-640.webp"></picture>
+      <picture class="ev ev1" data-src="img/ohtu-1280.webp 1280w, img/ohtu-1920.webp 1920w" data-m="img/ohtu-m-828.webp 828w, img/ohtu-m-1240.webp 1240w"></picture>
     </div>
     <div class="wrap hero-text">
       <h1 id="pealkiri">Ehitame ja remondime <em>Pärnumaal</em></h1>
@@ -103,7 +105,12 @@
         <a class="btn btn-main" href="#pakkumine">Küsi hinnapakkumist <svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <a class="btn btn-line" href="#tood">Vaata teenuseid</a>
       </div>
-      <p class="now">Meie enda projekt, hetkel ehitamisel (visualiseering)</p>
+      <div class="now">
+        <p>Meie enda projekt, hetkel ehitamisel (visualiseering)</p>
+        <div class="light" role="group" aria-label="Pildi valgus" hidden>
+          <button type="button" data-l="0" aria-pressed="true">Päev</button><button type="button" data-l="1" aria-pressed="false">Õhtu</button>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -123,41 +130,35 @@
         <p class="tood-intro">Üldehitus väiksemast tööst kuni kogu objekti korraldamiseni. Kui vajalikku tööd siin pole, kirjutage: leiame lahenduse.</p>
       </div>
       <ul class="cards">
-        <li class="rv"><a class="card" href="#t-peatoovott" data-dlg="t-peatoovott" aria-haspopup="dialog">
-          <img src="img/k-peatoovott.webp" width="840" height="605" alt="" loading="lazy" decoding="async">
-          <span class="card-t"><strong>Peatöövõtt</strong>
-            <span class="pts"><span>Kogu ehitus ühe lepinguga</span><span>Projekt ja konstruktiivlahendus</span><span>Ehituskonsultatsioon</span></span>
-            <span class="more">Loe lähemalt <svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+        <li class="rv w"><a class="card" href="#t-eramud" data-dlg="t-eramud" aria-haspopup="dialog">
+          <img src="img/k-eramud-s.webp" srcset="img/k-eramud-s.webp 760w, img/k-eramud.webp 1400w" sizes="(max-width: 700px) 100vw, 58vw" width="1400" height="933" alt="" loading="lazy" decoding="async">
+          <span class="card-t"><strong>Eramud ja väikeehitised</strong><span class="txt">Eramud, garaažid, kuurid, basseinid, rõdud, aiad ja terrassid.</span></span>
+          <span class="go"><svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </a></li>
-        <li class="rv"><a class="card" href="#t-eramud" data-dlg="t-eramud" aria-haspopup="dialog">
-          <img src="img/k-eramud.webp" width="840" height="605" alt="" loading="lazy" decoding="async">
-          <span class="card-t"><strong>Eramud ja väikeehitised</strong>
-            <span class="pts"><span>Eramud, garaažid, kuurid</span><span>Basseinid, rõdud, aiad</span><span>Terrassid</span></span>
-            <span class="more">Loe lähemalt <svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+        <li class="rv"><a class="card" href="#t-peatoovott" data-dlg="t-peatoovott" aria-haspopup="dialog">
+          <img src="img/k-peatoovott-s.webp" srcset="img/k-peatoovott-s.webp 560w, img/k-peatoovott.webp 1000w" sizes="(max-width: 700px) 100vw, 42vw" width="1000" height="943" alt="" loading="lazy" decoding="async">
+          <span class="card-t"><strong>Peatöövõtt</strong><span class="txt">Kogu ehitus ühe lepinguga, vajadusel koos projekti ja konsultatsiooniga.</span></span>
+          <span class="go"><svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </a></li>
         <li class="rv"><a class="card" href="#t-betoon" data-dlg="t-betoon" aria-haspopup="dialog">
-          <img src="img/k-betoon.webp" width="840" height="605" alt="" loading="lazy" decoding="async">
-          <span class="card-t"><strong>Betoonitööd</strong>
-            <span class="pts"><span>Vundamendid ja trepid</span><span>Postid ja talad</span><span>Raudbetoonvööd</span></span>
-            <span class="more">Loe lähemalt <svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+          <img src="img/k-betoon-s.webp" srcset="img/k-betoon-s.webp 560w, img/k-betoon.webp 1000w" sizes="(max-width: 700px) 100vw, 42vw" width="1000" height="943" alt="" loading="lazy" decoding="async">
+          <span class="card-t"><strong>Betoonitööd</strong><span class="txt">Vundamendid, trepid, postid, talad ja raudbetoonvööd.</span></span>
+          <span class="go"><svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </a></li>
-        <li class="rv"><a class="card" href="#t-fassaad" data-dlg="t-fassaad" aria-haspopup="dialog">
-          <img src="img/k-fassaad.webp" width="840" height="605" alt="" loading="lazy" decoding="async">
-          <span class="card-t"><strong>Fassaad ja restaureerimine</strong>
-            <span class="pts"><span>Soojustamine ja uued katted</span><span>Renoveerimine ja värvimine</span><span>Puitfassaadid, uksed, aknad</span></span>
-            <span class="more">Loe lähemalt <svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+        <li class="rv w"><a class="card" href="#t-fassaad" data-dlg="t-fassaad" aria-haspopup="dialog">
+          <img src="img/k-fassaad-s.webp" srcset="img/k-fassaad-s.webp 760w, img/k-fassaad.webp 1400w" sizes="(max-width: 700px) 100vw, 58vw" width="1400" height="933" alt="" loading="lazy" decoding="async">
+          <span class="card-t"><strong>Fassaad ja restaureerimine</strong><span class="txt">Soojustamine, uued katted ja värvimine. Puitfassaadide, uste ja akende restaureerimine.</span></span>
+          <span class="go"><svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </a></li>
-        <li class="rv"><a class="card" href="#t-siseviimistlus" data-dlg="t-siseviimistlus" aria-haspopup="dialog">
-          <img src="img/k-siseviimistlus.webp" width="840" height="605" alt="" loading="lazy" decoding="async">
-          <span class="card-t"><strong>Remont ja siseviimistlus</strong>
-            <span class="pts"><span>Vaheseinad ja ripplaed</span><span>Krohvimine ja maalritööd</span><span>Plaatimine</span></span>
-            <span class="more">Loe lähemalt <svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+        <li class="rv w"><a class="card" href="#t-siseviimistlus" data-dlg="t-siseviimistlus" aria-haspopup="dialog">
+          <img src="img/k-siseviimistlus-s.webp" srcset="img/k-siseviimistlus-s.webp 760w, img/k-siseviimistlus.webp 1400w" sizes="(max-width: 700px) 100vw, 58vw" width="1400" height="933" alt="" loading="lazy" decoding="async">
+          <span class="card-t"><strong>Remont ja siseviimistlus</strong><span class="txt">Vaheseinad, ripplaed, krohvimine, maalritööd ja plaatimine.</span></span>
+          <span class="go"><svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </a></li>
         <li class="rv"><a class="card" href="#t-elekter" data-dlg="t-elekter" aria-haspopup="dialog">
-          <img src="img/k-elekter.webp" width="840" height="605" alt="" loading="lazy" decoding="async">
-          <span class="card-t"><strong>Elekter, santehnika ja valve</strong>
-            <span class="pts"><span>Elektritööd ja auditid</span><span>Sanitaartehnilised tööd</span><span>Alarmid ja kaamerad</span></span>
-            <span class="more">Loe lähemalt <svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+          <img src="img/k-elekter-s.webp" srcset="img/k-elekter-s.webp 560w, img/k-elekter.webp 1000w" sizes="(max-width: 700px) 100vw, 42vw" width="1000" height="943" alt="" loading="lazy" decoding="async">
+          <span class="card-t"><strong>Elekter, santehnika ja valve</strong><span class="txt">Elektritööd ja auditid, sanitaartehnika, alarmid ja kaamerad.</span></span>
+          <span class="go"><svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </a></li>
       </ul>
     </div>
@@ -165,20 +166,19 @@
 
   <section class="kuidas" id="kuidas" aria-labelledby="kuidas-h">
     <div class="wrap">
-      <div class="kuidas-text rv">
-        <h2 class="h2" id="kuidas-h">Kogu töö ühes kohas</h2>
-        <p>Korraldame kogu ehituse algusest lõpuni: teil on üks leping ja üks vastutaja.</p>
-        <ul class="ticks">
-          <li>Töö kokkulepitud graafiku järgi</li>
-          <li>Omapoolne garantii kõigile töödele</li>
-          <li>Projekt ja konstruktiivlahendus vajadusel</li>
-          <li>Teeme ka väiksemaid töid</li>
-        </ul>
+      <figure class="kuidas-photo rv">
+        <img src="img/too-720.webp" srcset="img/too-720.webp 720w, img/too-1100.webp 1100w" sizes="(max-width: 860px) 100vw, 42vw" width="1100" height="1200" alt="" loading="lazy" decoding="async">
+      </figure>
+      <div class="kuidas-text">
+        <h2 class="h2" id="kuidas-h">Kuidas töötame</h2>
+        <ol class="steps">
+          <li class="rv"><h3>Päring</h3><p>Kirjeldate tööd ja objekti asukohta, lisate fotod või joonised.</p></li>
+          <li class="rv"><h3>Hinnapakkumine</h3><p>Arvestame hinna kirjelduse ja jooniste järgi. Vajadusel teeme ka projekti ja konstruktiivlahenduse.</p></li>
+          <li class="rv"><h3>Ehitus</h3><p>Töötame kokkulepitud graafiku järgi. Peatöövõtus on teil üks leping ja üks vastutaja.</p></li>
+          <li class="rv"><h3>Garantii</h3><p>Kõigile töödele anname omapoolse garantii.</p></li>
+        </ol>
         <a class="btn btn-main" href="#pakkumine">Küsi hinnapakkumist <svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
-      <figure class="kuidas-photo rv">
-        <img src="img/too-800.webp" srcset="img/too-800.webp 800w, img/too-1400.webp 1400w" sizes="(max-width: 860px) 100vw, 50vw" width="1400" height="1187" alt="" loading="lazy" decoding="async">
-      </figure>
     </div>
   </section>
 
@@ -297,7 +297,7 @@
     </div>
     <nav class="foot-n" aria-label="Teenused">
       <h2>Teenused</h2>
-      <a href="#t-peatoovott" data-dlg="t-peatoovott" aria-haspopup="dialog">Peatöövõtt</a><a href="#t-eramud" data-dlg="t-eramud" aria-haspopup="dialog">Eramud ja väikeehitised</a><a href="#t-betoon" data-dlg="t-betoon" aria-haspopup="dialog">Betoonitööd</a><a href="#t-fassaad" data-dlg="t-fassaad" aria-haspopup="dialog">Fassaad ja restaureerimine</a><a href="#t-siseviimistlus" data-dlg="t-siseviimistlus" aria-haspopup="dialog">Remont ja siseviimistlus</a><a href="#t-elekter" data-dlg="t-elekter" aria-haspopup="dialog">Elekter, santehnika ja valve</a>
+      <a href="#t-eramud" data-dlg="t-eramud" aria-haspopup="dialog">Eramud ja väikeehitised</a><a href="#t-peatoovott" data-dlg="t-peatoovott" aria-haspopup="dialog">Peatöövõtt</a><a href="#t-betoon" data-dlg="t-betoon" aria-haspopup="dialog">Betoonitööd</a><a href="#t-fassaad" data-dlg="t-fassaad" aria-haspopup="dialog">Fassaad ja restaureerimine</a><a href="#t-siseviimistlus" data-dlg="t-siseviimistlus" aria-haspopup="dialog">Remont ja siseviimistlus</a><a href="#t-elekter" data-dlg="t-elekter" aria-haspopup="dialog">Elekter, santehnika ja valve</a>
     </nav>
     <div class="foot-c">
       <h2>Ettevõte</h2>
@@ -311,21 +311,9 @@
   </div>
 </footer>
 
-<dialog class="dlg" id="t-peatoovott" aria-labelledby="h-peatoovott">
-  <div class="dlg-in">
-    <img src="img/k-peatoovott.webp" width="840" height="605" alt="" loading="lazy" decoding="async">
-    <div class="dlg-t">
-      <h2 class="dlg-h" id="h-peatoovott">Peatöövõtt</h2>
-      <h3>Peatöövõtt</h3><p>Korraldame kogu ehituse algusest lõpuni: teil on üks leping ja üks vastutaja. Peatöövõttu teeme alates 2007. aastast.</p>
-      <h3>Konsultatsioon</h3><p>Meie ehituskonsultandid annavad väärtuslikku nõu ja juhendavad teid alates projekti planeerimisest kuni ehitusprotsessi lõpuni. Oleme teie usaldusväärne partner, kes aitab teha õigeid otsuseid ja tagab, et teie ehitusprojekt saavutab parima tulemuse.</p>
-      <a class="btn btn-main" href="#pakkumine" data-svc="Peatöövõtt">Küsi hinnapakkumist</a>
-    </div>
-    <button class="dlg-x" type="button" aria-label="Sulge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-  </div>
-</dialog>
 <dialog class="dlg" id="t-eramud" aria-labelledby="h-eramud">
   <div class="dlg-in">
-    <img src="img/k-eramud.webp" width="840" height="605" alt="" loading="lazy" decoding="async">
+    <img src="img/k-eramud-s.webp" srcset="img/k-eramud-s.webp 760w, img/k-eramud.webp 1400w" sizes="(max-width: 700px) 100vw, 58vw" width="1400" height="933" alt="" loading="lazy" decoding="async">
     <div class="dlg-t">
       <h2 class="dlg-h" id="h-eramud">Eramud ja väikeehitised</h2>
       <h3>Eramud ja väikeehitised</h3><p>Eramud, garaažid, kuurid, basseinid, rõdud ja aiad. Vajadusel teeme ka konstruktiivlahenduse ja projekti.</p>
@@ -335,9 +323,21 @@
     <button class="dlg-x" type="button" aria-label="Sulge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   </div>
 </dialog>
+<dialog class="dlg" id="t-peatoovott" aria-labelledby="h-peatoovott">
+  <div class="dlg-in">
+    <img src="img/k-peatoovott-s.webp" srcset="img/k-peatoovott-s.webp 560w, img/k-peatoovott.webp 1000w" sizes="(max-width: 700px) 100vw, 42vw" width="1000" height="943" alt="" loading="lazy" decoding="async">
+    <div class="dlg-t">
+      <h2 class="dlg-h" id="h-peatoovott">Peatöövõtt</h2>
+      <h3>Peatöövõtt</h3><p>Korraldame kogu ehituse algusest lõpuni: teil on üks leping ja üks vastutaja. Peatöövõttu teeme alates 2007. aastast.</p>
+      <h3>Konsultatsioon</h3><p>Meie ehituskonsultandid annavad väärtuslikku nõu ja juhendavad teid alates projekti planeerimisest kuni ehitusprotsessi lõpuni. Oleme teie usaldusväärne partner, kes aitab teha õigeid otsuseid ja tagab, et teie ehitusprojekt saavutab parima tulemuse.</p>
+      <a class="btn btn-main" href="#pakkumine" data-svc="Peatöövõtt">Küsi hinnapakkumist</a>
+    </div>
+    <button class="dlg-x" type="button" aria-label="Sulge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+</dialog>
 <dialog class="dlg" id="t-betoon" aria-labelledby="h-betoon">
   <div class="dlg-in">
-    <img src="img/k-betoon.webp" width="840" height="605" alt="" loading="lazy" decoding="async">
+    <img src="img/k-betoon-s.webp" srcset="img/k-betoon-s.webp 560w, img/k-betoon.webp 1000w" sizes="(max-width: 700px) 100vw, 42vw" width="1000" height="943" alt="" loading="lazy" decoding="async">
     <div class="dlg-t">
       <h2 class="dlg-h" id="h-betoon">Betoonitööd</h2>
 <p>Vundamendid, trepid, postid, talad ja raudbetoonvööd. Võtame hea meelega ka väiksemaid betoonitöid.</p>
@@ -348,7 +348,7 @@
 </dialog>
 <dialog class="dlg" id="t-fassaad" aria-labelledby="h-fassaad">
   <div class="dlg-in">
-    <img src="img/k-fassaad.webp" width="840" height="605" alt="" loading="lazy" decoding="async">
+    <img src="img/k-fassaad-s.webp" srcset="img/k-fassaad-s.webp 760w, img/k-fassaad.webp 1400w" sizes="(max-width: 700px) 100vw, 58vw" width="1400" height="933" alt="" loading="lazy" decoding="async">
     <div class="dlg-t">
       <h2 class="dlg-h" id="h-fassaad">Fassaad ja restaureerimine</h2>
       <h3>Fassaaditööd</h3><p>Teostame erinevaid fassaaditöid alates soojustamisest ja uute katete paigaldamisest kuni olemasolevate fassaadide renoveerimise ja värvimiseni.</p>
@@ -360,7 +360,7 @@
 </dialog>
 <dialog class="dlg" id="t-siseviimistlus" aria-labelledby="h-siseviimistlus">
   <div class="dlg-in">
-    <img src="img/k-siseviimistlus.webp" width="840" height="605" alt="" loading="lazy" decoding="async">
+    <img src="img/k-siseviimistlus-s.webp" srcset="img/k-siseviimistlus-s.webp 760w, img/k-siseviimistlus.webp 1400w" sizes="(max-width: 700px) 100vw, 58vw" width="1400" height="933" alt="" loading="lazy" decoding="async">
     <div class="dlg-t">
       <h2 class="dlg-h" id="h-siseviimistlus">Remont ja siseviimistlus</h2>
       <h3>Remonditööd</h3><p>Vaheseinad, kipsplaadist ripplaed ja karbikud, akna- ja uksepaled, põrandakips, krohvimine (ka MP-krohv ja fassaadikrohv) ning maalritööd. Ruumide, trepikodade ja fassaadide täisremont.</p>
@@ -373,7 +373,7 @@
 </dialog>
 <dialog class="dlg" id="t-elekter" aria-labelledby="h-elekter">
   <div class="dlg-in">
-    <img src="img/k-elekter.webp" width="840" height="605" alt="" loading="lazy" decoding="async">
+    <img src="img/k-elekter-s.webp" srcset="img/k-elekter-s.webp 560w, img/k-elekter.webp 1000w" sizes="(max-width: 700px) 100vw, 42vw" width="1000" height="943" alt="" loading="lazy" decoding="async">
     <div class="dlg-t">
       <h2 class="dlg-h" id="h-elekter">Elekter, santehnika ja valve</h2>
       <h3>Elektritööd</h3><p>Meie kogenud elektrikud teevad mitmesuguseid elektritöid ning pakuvad energiasäästulahendusi ja käidukorraldusteenust nii eraisikutele, korteriühistutele kui ka ettevõtetele. Vajadusel teeme ka elektriprojekte ning korralisi ja erakorralisi elektripaigaldise auditeid.</p>
@@ -385,6 +385,6 @@
   </div>
 </dialog>
 
-<script src="script.js?v=2812" defer></script>
+<script src="script.js?v=2812b" defer></script>
 </body>
 </html>

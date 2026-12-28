@@ -216,3 +216,47 @@
     });
   });
 })();
+
+// Avapilt: päev läheb korra sujuvalt õhtuks, edasi saab ise valida. Õhtused pildid laaditakse alles pärast lehte.
+(function () {
+  var d = document, W = window, hero = d.querySelector('.hero'), box = d.querySelector('.light');
+  if (!hero || !box) return;
+  var reduce = W.matchMedia && W.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var save = navigator.connection && navigator.connection.saveData, got = null, timer = 0, bs = box.querySelectorAll('button');
+  function load() {
+    if (got) return got;
+    got = Promise.all([].map.call(d.querySelectorAll('.ev'), function (p) {
+      return new Promise(function (ok, no) {
+        var s = d.createElement('source'), i = new Image(), one = p.dataset.src.indexOf(' ') < 0;
+        s.media = '(max-width: 860px)'; s.srcset = p.dataset.m; s.sizes = '100vw'; i.alt = ''; i.sizes = '100vw';
+        i.onload = function () { (i.decode ? i.decode().catch(function () {}) : Promise.resolve()).then(ok); }; i.onerror = no;
+        p.appendChild(s); p.appendChild(i);
+        if (one) i.src = p.dataset.src; else { i.srcset = p.dataset.src; i.src = p.dataset.src.split(' ')[0]; }
+      });
+    }));
+    return got;
+  }
+  function set(on) {
+    clearTimeout(timer);
+    [].forEach.call(bs, function (b) { b.setAttribute('aria-pressed', String((b.dataset.l === '1') === on)); });
+    if (!on) { hero.classList.remove('dusk'); return; }
+    load().then(function () { if (bs[1].getAttribute('aria-pressed') === 'true') hero.classList.add('dusk'); }, function () { box.hidden = true; });
+  }
+  [].forEach.call(bs, function (b) { b.addEventListener('click', function () { set(b.dataset.l === '1'); }); });
+  box.hidden = false;
+  if (!reduce && !save) {
+    var go = function () { load().then(function () { timer = setTimeout(function () { set(true); }, 1700); }, function () { box.hidden = true; }); };
+    if (d.readyState === 'complete') go(); else W.addEventListener('load', go);
+  }
+})();
+
+// Päis: pärast avaekraani jääb kitsas riba üles nähtavale.
+(function () {
+  var d = document, top = d.querySelector('.top'), hero = d.querySelector('.hero');
+  if (!top || !hero || !('IntersectionObserver' in window)) return;
+  new IntersectionObserver(function (e) {
+    var out = !e[0].isIntersecting && e[0].boundingClientRect.top < 0;
+    if (out) { top.classList.add('fix'); top.offsetWidth; top.classList.add('on'); }
+    else top.classList.remove('fix', 'on');
+  }).observe(hero);
+})();
