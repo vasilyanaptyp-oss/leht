@@ -191,3 +191,28 @@
   var q = (W.location.search.match(/[?&]teenus=([^&]+)/) || [])[1];
   if (q) { q = decodeURIComponent(q.replace(/\+/g, ' ')); [].slice.call(svcEl.options).forEach(function (o) { if (o.text === q) svcEl.value = q; }); }
 })();
+
+// Teenuste aknad: kaardilt või jaluse lingilt avaneb kirjeldus, sealt edasi päringuvormi eelvalitud teenusega.
+(function () {
+  var d = document, root = d.documentElement, svc = d.getElementById('fSvc'), last = null;
+  if (!('showModal' in d.createElement('dialog'))) { root.classList.remove('js'); return; }
+  function close(x) { x.close(); }
+  d.querySelectorAll('[data-dlg]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault(); e.stopImmediatePropagation();
+      last = a; var x = d.getElementById(a.getAttribute('data-dlg')); x.showModal(); x.scrollTop = 0; root.classList.add('dlg-on');
+    }, true);
+  });
+  d.querySelectorAll('.dlg').forEach(function (x) {
+    x.addEventListener('close', function () { root.classList.remove('dlg-on'); if (last) last.focus({ preventScroll: true }); });
+    x.addEventListener('click', function (e) { if (e.target === x) close(x); });
+    x.querySelector('.dlg-x').addEventListener('click', function () { close(x); });
+    x.querySelector('[data-svc]').addEventListener('click', function (e) {
+      e.preventDefault(); last = null; close(x);
+      svc.value = this.getAttribute('data-svc'); svc.dispatchEvent(new Event('change'));
+      var t = d.getElementById('pakkumine'); t.setAttribute('tabindex', '-1');
+      t.scrollIntoView({ block: 'start' }); t.focus({ preventScroll: true });
+    });
+  });
+})();
