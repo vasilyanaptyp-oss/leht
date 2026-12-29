@@ -108,3 +108,4 @@ main:focus{outline:0}
 @media (max-width:384px){.toug{font-size:14px;white-space:normal;width:96px}.mark img{height:33px}.tiitlid{column-gap:14px}.tiitlid li{font-size:18px;gap:8px}.tiitlid svg{width:16px;height:16px}.all span{font-size:14px}}
 @media (max-width:340px){.nupp{width:38px}.mark{margin:0 6px 0 0}.mark img{height:29px}.toug{font-size:12.5px;width:86px}.keel{font-size:12.5px}.keel a{padding:13px 5px}}
 @media (prefers-reduced-motion:reduce){*,:before,:after{animation:none!important;transition:none!important}}
+.sots a{min-height:44px;min-width:44px}
