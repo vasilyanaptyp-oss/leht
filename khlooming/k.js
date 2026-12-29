@@ -1,4 +1,4 @@
-/* K&H Looming OÜ · 16.12.2026: reveal on scroll, topic preselect, inquiry form (relay, mailto fallback) */
+/* K&H Looming OÜ · 29.12.2026: tööde suur vaade, päringuvorm (relee, varuks mailto) */
 (function () {
   var d = document, W = window;
   var EN = (d.documentElement.lang || '').slice(0, 2) === 'en';
@@ -18,12 +18,25 @@
     svc: { pulmad: 'Pulmad', sise: 'Siseviimistlus', muu: 'Muu' }
   };
 
-  // reveal on scroll
-  var rv = d.querySelectorAll('.rv');
-  if (!('IntersectionObserver' in W)) { [].forEach.call(rv, function (el) { el.classList.add('in'); }); }
-  else {
-    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -6% 0px' });
-    [].forEach.call(rv, function (el) { io.observe(el); });
+  // Tehtud tööd: suur vaade avab just selle pildi, millele vajutati
+  var dlg = d.querySelector('.suurelt');
+  if (dlg && dlg.showModal) {
+    var links = [].slice.call(d.querySelectorAll('.galerii a')), big = dlg.querySelector('img'), cap = dlg.querySelector('p'), cur = 0, sx = null;
+    links.sort(function (a, b) { return a.parentNode.offsetTop - b.parentNode.offsetTop || a.parentNode.offsetLeft - b.parentNode.offsetLeft; });
+    var show = function (i) {
+      cur = (i + links.length) % links.length; var a = links[cur], th = a.querySelector('img');
+      big.src = th.currentSrc || th.src; big.width = a.getAttribute('data-w'); big.height = a.getAttribute('data-h'); big.alt = th.alt; cap.textContent = th.alt;
+      var full = new Image(); full.onload = function () { if (links[cur] === a) big.src = full.src; }; full.src = a.href;
+    };
+    links.forEach(function (a, i) { a.addEventListener('click', function (e) { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); show(i); dlg.showModal(); d.documentElement.style.overflow = 'hidden'; }); });
+    dlg.querySelector('.kinni').addEventListener('click', function () { dlg.close(); });
+    dlg.querySelector('.eel').addEventListener('click', function () { show(cur - 1); });
+    dlg.querySelector('.jar').addEventListener('click', function () { show(cur + 1); });
+    dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener('close', function () { d.documentElement.style.overflow = ''; links[cur].focus({ preventScroll: true }); });
+    dlg.addEventListener('keydown', function (e) { if (e.key === 'ArrowLeft') show(cur - 1); if (e.key === 'ArrowRight') show(cur + 1); });
+    dlg.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
+    dlg.addEventListener('touchend', function (e) { if (sx === null) return; var dx = e.changedTouches[0].clientX - sx; sx = null; if (Math.abs(dx) > 45) show(cur + (dx < 0 ? 1 : -1)); });
   }
 
   var form = d.getElementById('askForm');
