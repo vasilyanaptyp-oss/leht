@@ -3,7 +3,7 @@
 @supports(height:100svh){:root{--vh:100svh}}
 *{box-sizing:border-box;margin:0}
 html{background:var(--udu);color:var(--must);-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--hh) + 24px)}
-body{font:400 17px/1.5 Commissioner,"Segoe UI",system-ui,sans-serif;min-height:100vh;overflow-x:clip}
+body{font:400 17px/1.5 Commissioner,"Segoe UI",system-ui,sans-serif;min-height:var(--vh);overflow-x:clip}
 h1,h2,.menuu a,.toug,.sona p{font-variation-settings:"FLAR" 100}
 a{color:inherit}ul,ol{list-style:none;padding:0}img{display:block;max-width:100%}
 main:focus{outline:0}
